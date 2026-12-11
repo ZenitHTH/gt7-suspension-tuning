@@ -323,7 +323,7 @@ class SetupFormTest(unittest.TestCase):
         self.assertEqual(form.brand_central_btn.text(), 'Brand Central…')
         self.assertEqual(form.world_circuits_btn.text(), 'World Circuits…')
         full_cars = form.car_combo.count()
-        self.assertEqual(full_cars, 590)
+        self.assertEqual(full_cars, 597)
         form.car_search.setText('mr2')
         self.assertLess(form.car_combo.count(), full_cars)
         self.assertGreaterEqual(form.car_combo.findData('207'), 0)

@@ -114,7 +114,7 @@ class WorldCircuitsDialogTest(unittest.TestCase):
         self.assertEqual([_card_texts(b) for b in continents], [
             ('Americas', '15 circuits · 39 layouts'),
             ('Europe', '16 circuits · 59 layouts'),
-            ('Asia-Oceania', '11 circuits · 25 layouts'),
+            ('Asia-Oceania', '12 circuits · 35 layouts'),
         ])
         self.assertTrue(all(b.objectName() == 'pickerContinentCard' for b in continents))
 

@@ -1608,5 +1608,75 @@
     "target_car": "Lamborghini Murciélago LP 640 '09",
     "donor_id": "3473",
     "donor_car": "Bugatti Chiron '16"
+  },
+  {
+    "engine": "2JZ-GTE-GR86",
+    "target_id": "3481",
+    "target_car": "Toyota GR86 RZ '21",
+    "donor_id": "173005",
+    "donor_car": "Toyota GR86 Drift Car '24"
+  },
+  {
+    "engine": "2JZ-GTE-GR86",
+    "target_id": "3551",
+    "target_car": "BMW M3 '97",
+    "donor_id": "173005",
+    "donor_car": "Toyota GR86 Drift Car '24"
+  },
+  {
+    "engine": "2JZ-GTE-GR86",
+    "target_id": "3427",
+    "target_car": "Mazda RX-8 Spirit R '12",
+    "donor_id": "173005",
+    "donor_car": "Toyota GR86 Drift Car '24"
+  },
+  {
+    "engine": "2JZ-GTE-GR86",
+    "target_id": "24",
+    "target_car": "Nissan 180SX Type X '96",
+    "donor_id": "173005",
+    "donor_car": "Toyota GR86 Drift Car '24"
+  },
+  {
+    "engine": "1JZ-GTE-Chaser",
+    "target_id": "3611",
+    "target_car": "Toyota Mark II Tourer V '97",
+    "donor_id": "3612",
+    "donor_car": "Toyota Chaser Tourer V '97"
+  },
+  {
+    "engine": "1JZ-GTE-Chaser",
+    "target_id": "24",
+    "target_car": "Nissan 180SX Type X '96",
+    "donor_id": "3612",
+    "donor_car": "Toyota Chaser Tourer V '97"
+  },
+  {
+    "engine": "S85B50-M5",
+    "target_id": "173001",
+    "target_car": "BMW 2002 Turbo '74",
+    "donor_id": "173002",
+    "donor_car": "BMW M5 '05"
+  },
+  {
+    "engine": "P65B44-Z4",
+    "target_id": "173002",
+    "target_car": "BMW M5 '05",
+    "donor_id": "1902",
+    "donor_car": "BMW Z4 GT3 '11"
+  },
+  {
+    "engine": "HR-414E-NSX",
+    "target_id": "514",
+    "target_car": "Honda S2000 '99",
+    "donor_id": "3348",
+    "donor_car": "Honda NSX CONCEPT-GT '16"
+  },
+  {
+    "engine": "1LR-GUE-LFA",
+    "target_id": "3254",
+    "target_car": "Lexus RC F Gr.4",
+    "donor_id": "1562",
+    "donor_car": "Lexus LFA '10"
   }
 ]

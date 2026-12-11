@@ -168,6 +168,22 @@ class TestCatalogSearchAndService(unittest.TestCase):
         self.assertTrue(svc.circuits_in_continent('Europe'))
         self.assertEqual(len(svc.layouts_for_circuit('Asia-Oceania', 'Suzuka Circuit')), 2)
 
+    def test_update_173_engine_swaps_present(self):
+        import json
+        with open(os.path.join(BASE_DIR, 'data', 'engine_swaps_master.json'), encoding='utf-8') as f:
+            swaps = json.load(f)
+        with open(os.path.join(BASE_DIR, 'data', 'cars_master.json'), encoding='utf-8') as f:
+            car_ids = {str(c['id']) for c in json.load(f)}
+        engines = {s.get('engine') for s in swaps}
+        self.assertIn('2JZ-GTE-GR86', engines)
+        self.assertIn('1JZ-GTE-Chaser', engines)
+        new_car_ids = {'173001', '173002', '173003', '173004', '173005', '173006', '173007'}
+        new_engines = {'2JZ-GTE-GR86', '1JZ-GTE-Chaser', 'S85B50-M5'}
+        for s in swaps:
+            if s.get('engine') in new_engines or str(s.get('target_id')) in new_car_ids or str(s.get('donor_id')) in new_car_ids:
+                self.assertIn(str(s.get('target_id')), car_ids, f"Missing target_id in {s}")
+                self.assertIn(str(s.get('donor_id')), car_ids, f"Missing donor_id in {s}")
+
 
 if __name__ == '__main__':
     unittest.main()

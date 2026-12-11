@@ -22,7 +22,7 @@ class TestTrackCountryData(unittest.TestCase):
 
 
 class TestBrandCentralCatalog(unittest.TestCase):
-    def test_complete_590_car_coverage(self):
+    def test_complete_597_car_coverage(self):
         from db.catalog import (
             CAR_CONTINENTS, brand_central_continent_counts,
             list_brands_by_country, list_cars_in_brand,
@@ -31,11 +31,11 @@ class TestBrandCentralCatalog(unittest.TestCase):
         counts = brand_central_continent_counts()
         self.assertEqual(tuple(counts.keys()), CAR_CONTINENTS)
         self.assertEqual(sum(car_n for _, car_n in counts.values()), len(CARS_DB))
-        self.assertEqual(sum(car_n for _, car_n in counts.values()), 590)
+        self.assertEqual(sum(car_n for _, car_n in counts.values()), 597)
         collected = [c.id for cont in CAR_CONTINENTS for cb in list_brands_by_country(cont)
                      for b in cb.brands for c in list_cars_in_brand(cont, b.name)]
-        self.assertEqual(len(collected), 590)
-        self.assertEqual(len(set(collected)), 590)
+        self.assertEqual(len(collected), 597)
+        self.assertEqual(len(set(collected)), 597)
 
     def test_citroen_merge_and_bugatti_france(self):
         from db.catalog import list_brands_by_country, list_cars_in_brand
@@ -69,6 +69,29 @@ class TestBrandCentralCatalog(unittest.TestCase):
         self.assertEqual(empty_counts, {'Americas': (0, 0), 'Europe': (0, 0), 'Asia-Pacific': (0, 0)})
         citroen_3613 = [c for c in list_cars_in_brand('Europe', 'Citroën') if c.id == '3613'][0]
         self.assertIsNone(citroen_3613.stock_pp)
+
+    def test_update_173_cars_present(self):
+        from db.catalog import CAR_CONTINENTS, list_brands_by_country, list_cars_in_brand
+        by_name = {
+            c.name: c
+            for cont in CAR_CONTINENTS
+            for cb in list_brands_by_country(cont)
+            for b in cb.brands
+            for c in list_cars_in_brand(cont, b.name)
+        }
+        expected = {
+            "BMW 2002 Turbo '74": ("BMW", "Germany", "Europe", "FR"),
+            "BMW M5 '05": ("BMW", "Germany", "Europe", "FR"),
+            "HRC NSX Gr.4": ("HRC", "Japan", "Asia-Pacific", "MR"),
+            "HRC Prelude Gr.3": ("HRC", "Japan", "Asia-Pacific", "FR"),
+            "Toyota GR86 Drift Car '24": ("Toyota", "Japan", "Asia-Pacific", "FR"),
+            "Toyota Prius Z Plug-in Hybrid '23": ("Toyota", "Japan", "Asia-Pacific", "FF"),
+            "YANGWANG U9 Xtreme '26": ("YANGWANG", "China", "Asia-Pacific", "4WD"),
+        }
+        for name, exp in expected.items():
+            self.assertIn(name, by_name)
+            c = by_name[name]
+            self.assertEqual((c.manufacturer, c.country, c.continent, c.drivetrain), exp)
 
 
 class TestWorldCircuitsCatalog(unittest.TestCase):
@@ -138,7 +161,7 @@ class TestCatalogSearchAndService(unittest.TestCase):
         self.assertEqual(len(tracks), 2)
         self.assertTrue(all(isinstance(t, TrackLayoutEntry) for t in tracks))
         self.assertEqual({t.id for t in tracks}, {'10', '442'})
-        self.assertEqual(sum(n for _, n in svc.brand_central_continents().values()), 590)
+        self.assertEqual(sum(n for _, n in svc.brand_central_continents().values()), 597)
         self.assertTrue(svc.brands_by_country('Americas'))
         self.assertTrue(svc.cars_in_brand('Asia-Pacific', 'Toyota'))
         self.assertEqual(sum(n for _, n in svc.world_circuit_continents().values()), 133)

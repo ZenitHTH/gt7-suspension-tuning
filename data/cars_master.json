@@ -972,7 +972,41 @@
         "target_id": "779",
         "target_car": "Suzuki Cappuccino (EA11R) '91"
       }
-    ]
+    ],
+    "slider_ranges": {
+      "df_front": [
+        50,
+        200
+      ],
+      "df_rear": [
+        120,
+        360
+      ],
+      "height_front": [
+        85,
+        175
+      ],
+      "height_rear": [
+        95,
+        175
+      ],
+      "fn_front": [
+        1.75,
+        3.75
+      ],
+      "fn_rear": [
+        1.75,
+        3.75
+      ],
+      "damping_comp": [
+        20,
+        40
+      ],
+      "damping_exp": [
+        30,
+        60
+      ]
+    }
   },
   {
     "id": "207",
@@ -4334,7 +4368,41 @@
         "target_id": "2136",
         "target_car": "Alfa Romeo 4C '14"
       }
-    ]
+    ],
+    "slider_ranges": {
+      "df_front": [
+        150,
+        250
+      ],
+      "df_rear": [
+        300,
+        450
+      ],
+      "height_front": [
+        85,
+        160
+      ],
+      "height_rear": [
+        97,
+        170
+      ],
+      "fn_front": [
+        1.75,
+        3.75
+      ],
+      "fn_rear": [
+        1.75,
+        3.75
+      ],
+      "damping_comp": [
+        20,
+        40
+      ],
+      "damping_exp": [
+        40,
+        60
+      ]
+    }
   },
   {
     "id": "1507",
@@ -10196,7 +10264,41 @@
     "stock_pp": 642.62,
     "performance_by_tire": {},
     "swaps_available": [],
-    "is_donor_for": []
+    "is_donor_for": [],
+    "slider_ranges": {
+      "df_front": [
+        150,
+        200
+      ],
+      "df_rear": [
+        200,
+        350
+      ],
+      "height_front": [
+        60,
+        90
+      ],
+      "height_rear": [
+        65,
+        100
+      ],
+      "fn_front": [
+        2.5,
+        4.0
+      ],
+      "fn_rear": [
+        2.5,
+        4.0
+      ],
+      "damping_comp": [
+        20,
+        40
+      ],
+      "damping_exp": [
+        30,
+        60
+      ]
+    }
   },
   {
     "id": "2162",
@@ -20771,7 +20873,41 @@
         "target_id": "1907",
         "target_car": "KTM X-BOW R '12"
       }
-    ]
+    ],
+    "slider_ranges": {
+      "df_front": [
+        350,
+        450
+      ],
+      "df_rear": [
+        500,
+        700
+      ],
+      "height_front": [
+        55,
+        80
+      ],
+      "height_rear": [
+        60,
+        90
+      ],
+      "fn_front": [
+        3.0,
+        5.0
+      ],
+      "fn_rear": [
+        3.0,
+        5.0
+      ],
+      "damping_comp": [
+        20,
+        40
+      ],
+      "damping_exp": [
+        30,
+        60
+      ]
+    }
   },
   {
     "id": "3444",
@@ -25287,7 +25423,41 @@
         "donor_car": "Mitsubishi Lancer Evolution Final Gr.B Rally Car"
       }
     ],
-    "is_donor_for": []
+    "is_donor_for": [],
+    "slider_ranges": {
+      "df_front": [
+        60,
+        200
+      ],
+      "df_rear": [
+        140,
+        340
+      ],
+      "height_front": [
+        90,
+        200
+      ],
+      "height_rear": [
+        90,
+        200
+      ],
+      "fn_front": [
+        1.5,
+        3.5
+      ],
+      "fn_rear": [
+        1.5,
+        3.5
+      ],
+      "damping_comp": [
+        20,
+        40
+      ],
+      "damping_exp": [
+        30,
+        60
+      ]
+    }
   },
   {
     "id": "3553",
@@ -27569,7 +27739,41 @@
     "stock_pp": 851.27,
     "performance_by_tire": {},
     "swaps_available": [],
-    "is_donor_for": []
+    "is_donor_for": [],
+    "slider_ranges": {
+      "df_front": [
+        800,
+        1000
+      ],
+      "df_rear": [
+        1200,
+        1500
+      ],
+      "height_front": [
+        60,
+        90
+      ],
+      "height_rear": [
+        70,
+        100
+      ],
+      "fn_front": [
+        3.0,
+        5.0
+      ],
+      "fn_rear": [
+        3.0,
+        5.0
+      ],
+      "damping_comp": [
+        20,
+        40
+      ],
+      "damping_exp": [
+        30,
+        60
+      ]
+    }
   },
   {
     "id": "3606",
@@ -28082,6 +28286,244 @@
       "displacement_cc": null,
       "power_hp": 2011,
       "torque_nm": 1950.0,
+      "gearbox": "1-speed"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173001",
+    "name": "BMW 2002 Turbo '74",
+    "short_name": "2002 Turbo '74",
+    "manufacturer": "BMW",
+    "country": "Germany",
+    "group": "Road Car",
+    "body_style": "Coupe",
+    "drivetrain": "FR",
+    "mass_kg": 1080,
+    "balance": {
+      "front_pct": 54,
+      "rear_pct": 46,
+      "ratio_str": "54:46"
+    },
+    "dimensions_mm": {
+      "length": 4220,
+      "width": 1620,
+      "height": 1410
+    },
+    "engine": {
+      "code": "M10B20",
+      "type": "Inline-4",
+      "aspiration": "Turbocharged",
+      "displacement_cc": 1990,
+      "power_hp": 168,
+      "torque_nm": 240.3,
+      "gearbox": "4-speed"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173002",
+    "name": "BMW M5 '05",
+    "short_name": "M5 '05",
+    "manufacturer": "BMW",
+    "country": "Germany",
+    "group": "Road Car",
+    "body_style": "Sedan",
+    "drivetrain": "FR",
+    "mass_kg": 1830,
+    "balance": {
+      "front_pct": 52,
+      "rear_pct": 48,
+      "ratio_str": "52:48"
+    },
+    "dimensions_mm": {
+      "length": 4855,
+      "width": 1846,
+      "height": 1469
+    },
+    "engine": {
+      "code": "S85B50",
+      "type": "V10",
+      "aspiration": "Naturally-Aspirated",
+      "displacement_cc": 4999,
+      "power_hp": 499,
+      "torque_nm": 520.0,
+      "gearbox": "7-speed"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173003",
+    "name": "HRC NSX Gr.4",
+    "short_name": "NSX Gr.4",
+    "manufacturer": "HRC",
+    "country": "Japan",
+    "group": "Gr.4",
+    "body_style": "Gr.4 Racecar",
+    "drivetrain": "MR",
+    "mass_kg": 1360,
+    "balance": {
+      "front_pct": 42,
+      "rear_pct": 58,
+      "ratio_str": "42:58"
+    },
+    "dimensions_mm": {
+      "length": 4646,
+      "width": 2219,
+      "height": 1106
+    },
+    "engine": {
+      "code": null,
+      "type": "V6",
+      "aspiration": "Twin-Turbocharged",
+      "displacement_cc": 3493,
+      "power_hp": 394,
+      "torque_nm": 433.5,
+      "gearbox": "6-speed"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173004",
+    "name": "HRC Prelude Gr.3",
+    "short_name": "Prelude Gr.3",
+    "manufacturer": "HRC",
+    "country": "Japan",
+    "group": "Gr.3",
+    "body_style": "Gr.3 Racecar",
+    "drivetrain": "FR",
+    "mass_kg": 1280,
+    "balance": {
+      "front_pct": 51,
+      "rear_pct": 49,
+      "ratio_str": "51:49"
+    },
+    "dimensions_mm": {
+      "length": 4525,
+      "width": 1950,
+      "height": 1220
+    },
+    "engine": {
+      "code": null,
+      "type": "Inline-4",
+      "aspiration": "Turbocharged",
+      "displacement_cc": 1996,
+      "power_hp": 540,
+      "torque_nm": 590.0,
+      "gearbox": "6-speed"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173005",
+    "name": "Toyota GR86 Drift Car '24",
+    "short_name": "GR86 Drift Car '24",
+    "manufacturer": "Toyota",
+    "country": "Japan",
+    "group": "Gr.X",
+    "body_style": "Coupe",
+    "drivetrain": "FR",
+    "mass_kg": 1240,
+    "balance": {
+      "front_pct": 54,
+      "rear_pct": 46,
+      "ratio_str": "54:46"
+    },
+    "dimensions_mm": {
+      "length": 4265,
+      "width": 1825,
+      "height": 1310
+    },
+    "engine": {
+      "code": "2JZ-GTE",
+      "type": "Inline-6",
+      "aspiration": "Turbocharged",
+      "displacement_cc": 2997,
+      "power_hp": 850,
+      "torque_nm": 900.0,
+      "gearbox": "6-speed"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173006",
+    "name": "Toyota Prius Z Plug-in Hybrid '23",
+    "short_name": "Prius Z Plug-in Hybrid '23",
+    "manufacturer": "Toyota",
+    "country": "Japan",
+    "group": "Road Car",
+    "body_style": "Hatchback",
+    "drivetrain": "FF",
+    "mass_kg": 1570,
+    "balance": {
+      "front_pct": 58,
+      "rear_pct": 42,
+      "ratio_str": "58:42"
+    },
+    "dimensions_mm": {
+      "length": 4600,
+      "width": 1780,
+      "height": 1430
+    },
+    "engine": {
+      "code": "M20A-FXS",
+      "type": "Inline-4",
+      "aspiration": "N/A Hybrid",
+      "displacement_cc": 1986,
+      "power_hp": 220,
+      "torque_nm": 188.0,
+      "gearbox": "CVT"
+    },
+    "stock_pp": null,
+    "performance_by_tire": {},
+    "swaps_available": [],
+    "is_donor_for": []
+  },
+  {
+    "id": "173007",
+    "name": "YANGWANG U9 Xtreme '26",
+    "short_name": "U9 Xtreme '26",
+    "manufacturer": "YANGWANG",
+    "country": "China",
+    "group": "Road Car",
+    "body_style": "Coupe",
+    "drivetrain": "4WD",
+    "mass_kg": 2475,
+    "balance": {
+      "front_pct": 48,
+      "rear_pct": 52,
+      "ratio_str": "48:52"
+    },
+    "dimensions_mm": {
+      "length": 4966,
+      "width": 2029,
+      "height": 1295
+    },
+    "engine": {
+      "code": null,
+      "type": "Electric",
+      "aspiration": "Electric",
+      "displacement_cc": null,
+      "power_hp": 3019,
+      "torque_nm": 1679.0,
       "gearbox": "1-speed"
     },
     "stock_pp": null,

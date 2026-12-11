@@ -11,7 +11,7 @@ class TestTrackCountryData(unittest.TestCase):
     def test_all_tracks_have_non_empty_country_and_preserve_sugo(self):
         from db.interface import TRACKS_DB
         ids = {str(t.get('id')): t for t in TRACKS_DB}
-        self.assertEqual(len(ids), 123)
+        self.assertEqual(len(ids), 133)
         self.assertIn('2005', ids)
         self.assertEqual(ids['2005'].get('country'), 'Japan')
         self.assertEqual(ids['2005'].get('bumpiness'), 'high')
@@ -72,7 +72,7 @@ class TestBrandCentralCatalog(unittest.TestCase):
 
 
 class TestWorldCircuitsCatalog(unittest.TestCase):
-    def test_complete_42_circuits_and_123_layouts(self):
+    def test_complete_43_circuits_and_133_layouts(self):
         from db.catalog import (
             TRACK_CONTINENTS, list_circuits_in_continent,
             list_layouts_for_circuit, world_circuit_continent_counts,
@@ -80,14 +80,14 @@ class TestWorldCircuitsCatalog(unittest.TestCase):
         from db.interface import TRACKS_DB
         counts = world_circuit_continent_counts()
         self.assertEqual(tuple(counts.keys()), TRACK_CONTINENTS)
-        self.assertEqual(sum(c_n for c_n, _ in counts.values()), 42)
+        self.assertEqual(sum(c_n for c_n, _ in counts.values()), 43)
         self.assertEqual(sum(l_n for _, l_n in counts.values()), len(TRACKS_DB))
-        self.assertEqual(sum(l_n for _, l_n in counts.values()), 123)
+        self.assertEqual(sum(l_n for _, l_n in counts.values()), 133)
         circuits = [cs for cont in TRACK_CONTINENTS for cs in list_circuits_in_continent(cont)]
         layouts = [lo for cont in TRACK_CONTINENTS for cs in list_circuits_in_continent(cont)
                    for lo in list_layouts_for_circuit(cont, cs.base_circuit)]
-        self.assertEqual(len(circuits), 42)
-        self.assertEqual(len(layouts), 123)
+        self.assertEqual(len(circuits), 43)
+        self.assertEqual(len(layouts), 133)
 
     def test_sugo_fallback_without_country_field(self):
         from db.catalog import list_circuits_in_continent
@@ -103,6 +103,27 @@ class TestWorldCircuitsCatalog(unittest.TestCase):
             'Mount Panorama Circuit': 'Australia',
             'Yas Marina Circuit': 'UAE',
         })
+
+    def test_autumn_ring_173_layouts_present(self):
+        from db.catalog import list_layouts_for_circuit
+        layouts = list_layouts_for_circuit('Asia-Oceania', 'Autumn Ring')
+        expected_names = [
+            'Autumn Ring',
+            'Autumn Ring Reverse',
+            'Autumn Ring - Mini',
+            'Autumn Ring - Mini Reverse',
+            'Autumn Ring - East',
+            'Autumn Ring - East Reverse',
+            'Autumn Ring - West',
+            'Autumn Ring - West Reverse',
+            'Autumn Ring - Grand Prix',
+            'Autumn Ring - Grand Prix Reverse',
+        ]
+        self.assertEqual(len(layouts), 10)
+        self.assertEqual({lo.name for lo in layouts}, set(expected_names))
+        self.assertTrue(all(lo.base_circuit == 'Autumn Ring' for lo in layouts))
+        self.assertTrue(all(lo.country == 'Japan' for lo in layouts))
+        self.assertTrue(all(lo.continent == 'Asia-Oceania' for lo in layouts))
 
 
 class TestCatalogSearchAndService(unittest.TestCase):
@@ -120,7 +141,7 @@ class TestCatalogSearchAndService(unittest.TestCase):
         self.assertEqual(sum(n for _, n in svc.brand_central_continents().values()), 590)
         self.assertTrue(svc.brands_by_country('Americas'))
         self.assertTrue(svc.cars_in_brand('Asia-Pacific', 'Toyota'))
-        self.assertEqual(sum(n for _, n in svc.world_circuit_continents().values()), 123)
+        self.assertEqual(sum(n for _, n in svc.world_circuit_continents().values()), 133)
         self.assertTrue(svc.circuits_in_continent('Europe'))
         self.assertEqual(len(svc.layouts_for_circuit('Asia-Oceania', 'Suzuka Circuit')), 2)
 
